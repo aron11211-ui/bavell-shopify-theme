@@ -1,0 +1,20 @@
+{% liquid
+  assign eyebrow = eyebrow | default: ''
+  assign heading = heading | default: ''
+  assign text = text | default: ''
+  assign alignment = alignment | default: 'center'
+%}
+
+{% if eyebrow != blank or heading != blank or text != blank %}
+  <div class="bavell-section-title bavell-section-title--{{ alignment }}">
+    {% if eyebrow != blank %}
+      <p class="bavell-eyebrow">{{ eyebrow }}</p>
+    {% endif %}
+    {% if heading != blank %}
+      <h2>{{ heading }}</h2>
+    {% endif %}
+    {% if text != blank %}
+      <div class="bavell-section-title__text rte">{{ text }}</div>
+    {% endif %}
+  </div>
+{% endif %}

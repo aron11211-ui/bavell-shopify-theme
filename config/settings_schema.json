@@ -1,0 +1,39 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Bavell Custom Theme",
+    "theme_version": "0.1.0",
+    "theme_author": "Bavell",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://shopify.dev"
+  },
+  {
+    "name": "Brand colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_navy",
+        "label": "Navy",
+        "default": "#0D1B2A"
+      },
+      {
+        "type": "color",
+        "id": "color_gold",
+        "label": "Gold",
+        "default": "#C99A52"
+      },
+      {
+        "type": "color",
+        "id": "color_charcoal",
+        "label": "Charcoal",
+        "default": "#1E1E1E"
+      },
+      {
+        "type": "color",
+        "id": "color_neutral",
+        "label": "Light neutral",
+        "default": "#E7E5E0"
+      }
+    ]
+  }
+]

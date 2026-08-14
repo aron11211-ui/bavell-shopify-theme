@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "hero": {
+      "type": "bavell-hero",
+      "settings": {}
+    },
+    "pillars": {
+      "type": "brand-pillars",
+      "settings": {}
+    },
+    "collections": {
+      "type": "featured-collections",
+      "settings": {}
+    },
+    "benefits": {
+      "type": "wholesale-benefits",
+      "settings": {}
+    },
+    "supply": {
+      "type": "supply-chain",
+      "settings": {}
+    },
+    "cta": {
+      "type": "wholesale-cta",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "pillars",
+    "collections",
+    "benefits",
+    "supply",
+    "cta"
+  ]
+}

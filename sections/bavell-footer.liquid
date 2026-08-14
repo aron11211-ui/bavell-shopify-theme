@@ -1,0 +1,35 @@
+<footer class="bavell-footer">
+  <div class="bavell-shell bavell-footer__inner">
+    <div class="bavell-logo">{{ section.settings.logo_text | default: 'BAVELL' }}</div>
+    {% if section.settings.tagline != blank %}
+      <small>{{ section.settings.tagline }}</small>
+    {% endif %}
+    <small>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: 'Bavell' }}</small>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Bavell footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "BAVELL"
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "Global Import. Endless Possibilities."
+    },
+    {
+      "type": "text",
+      "id": "copyright_name",
+      "label": "Copyright name",
+      "default": "Bavell"
+    }
+  ]
+}
+{% endschema %}

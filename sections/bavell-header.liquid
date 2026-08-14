@@ -1,0 +1,120 @@
+<header class="bavell-header">
+  <div class="bavell-shell bavell-header__inner">
+    <a class="bavell-logo" href="{{ routes.root_url }}" aria-label="{{ section.settings.logo_text | default: 'BAVELL' }}">
+      {{ section.settings.logo_text | default: 'BAVELL' }}
+    </a>
+
+    <nav class="bavell-nav" aria-label="Primary" data-bavell-nav>
+      {% if section.settings.products_url != blank %}
+        <a href="{{ section.settings.products_url }}">{{ section.settings.products_label }}</a>
+      {% endif %}
+      {% if section.settings.wholesale_url != blank %}
+        <a href="{{ section.settings.wholesale_url }}">{{ section.settings.wholesale_label }}</a>
+      {% endif %}
+      {% if section.settings.about_url != blank %}
+        <a href="{{ section.settings.about_url }}">{{ section.settings.about_label }}</a>
+      {% endif %}
+      {% if section.settings.resources_url != blank %}
+        <a href="{{ section.settings.resources_url }}">{{ section.settings.resources_label }}</a>
+      {% endif %}
+      {% if section.settings.contact_url != blank %}
+        <a href="{{ section.settings.contact_url }}">{{ section.settings.contact_label }}</a>
+      {% endif %}
+      {% if section.settings.inquiry_url != blank %}
+        <a class="bavell-btn bavell-btn--gold" href="{{ section.settings.inquiry_url }}">{{ section.settings.inquiry_label }}</a>
+      {% endif %}
+    </nav>
+
+    <button class="bavell-menu-toggle" type="button" aria-label="{{ 'general.accessibility.menu' | t }}" aria-expanded="false" data-bavell-menu-toggle>
+      <span class="bavell-menu-toggle__bar"></span>
+      <span class="bavell-menu-toggle__bar"></span>
+      <span class="bavell-menu-toggle__bar"></span>
+    </button>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Bavell header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "BAVELL"
+    },
+    {
+      "type": "text",
+      "id": "products_label",
+      "label": "Products label",
+      "default": "Products"
+    },
+    {
+      "type": "url",
+      "id": "products_url",
+      "label": "Products URL",
+      "default": "/collections"
+    },
+    {
+      "type": "text",
+      "id": "wholesale_label",
+      "label": "Wholesale label",
+      "default": "Wholesale"
+    },
+    {
+      "type": "url",
+      "id": "wholesale_url",
+      "label": "Wholesale URL",
+      "default": "/pages/wholesale"
+    },
+    {
+      "type": "text",
+      "id": "about_label",
+      "label": "About label",
+      "default": "About"
+    },
+    {
+      "type": "url",
+      "id": "about_url",
+      "label": "About URL",
+      "default": "/pages/about"
+    },
+    {
+      "type": "text",
+      "id": "resources_label",
+      "label": "Resources label",
+      "default": "Resources"
+    },
+    {
+      "type": "url",
+      "id": "resources_url",
+      "label": "Resources URL",
+      "default": "/pages/resources"
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "Contact label",
+      "default": "Contact"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact URL",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "text",
+      "id": "inquiry_label",
+      "label": "Inquiry label",
+      "default": "Wholesale Inquiry"
+    },
+    {
+      "type": "url",
+      "id": "inquiry_url",
+      "label": "Inquiry URL",
+      "default": "/pages/wholesale"
+    }
+  ]
+}
+{% endschema %}

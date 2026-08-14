@@ -1,0 +1,140 @@
+<section class="bavell-section bavell-supply" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="bavell-shell">
+    {% render 'bavell-section-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, alignment: section.settings.alignment %}
+
+    <div class="bavell-supply__flow">
+      {% for block in section.blocks %}
+        <div class="bavell-step" {{ block.shopify_attributes }}>
+          {% if block.settings.heading != blank %}
+            <strong>{{ block.settings.heading }}</strong>
+          {% endif %}
+          {% if block.settings.text != blank %}
+            <span>{{ block.settings.text }}</span>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Supply chain",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "From Global Source to Your Door"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A Seamless Global Supply Chain"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Body text"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Heading alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Supply chain",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Manufacturing",
+            "text": "Partner factories worldwide"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Quality Control",
+            "text": "Rigorous inspections at every step"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Import",
+            "text": "Carefully managed and compliant"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "U.S. Fulfillment",
+            "text": "Secure warehousing and fast delivery"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Your Business",
+            "text": "Reliable products. Happy families."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
