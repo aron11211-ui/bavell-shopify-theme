@@ -1,4 +1,9 @@
 <section class="bavell-hero" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  {% liquid
+    assign primary_url = section.settings.primary_url | default: routes.collections_url
+    assign secondary_url = section.settings.secondary_url | default: '/pages/wholesale'
+  %}
+
   <div class="bavell-hero__grid">
     <div class="bavell-hero__copy">
       {% if section.settings.eyebrow != blank %}
@@ -11,11 +16,11 @@
         <div class="rte">{{ section.settings.text }}</div>
       {% endif %}
       <div class="bavell-hero__actions">
-        {% if section.settings.primary_label != blank and section.settings.primary_url != blank %}
-          <a class="bavell-btn bavell-btn--primary" href="{{ section.settings.primary_url }}">{{ section.settings.primary_label }}</a>
+        {% if section.settings.primary_label != blank and primary_url != blank %}
+          <a class="bavell-btn bavell-btn--primary" href="{{ primary_url }}">{{ section.settings.primary_label }}</a>
         {% endif %}
-        {% if section.settings.secondary_label != blank and section.settings.secondary_url != blank %}
-          <a class="bavell-btn bavell-btn--outline" href="{{ section.settings.secondary_url }}">{{ section.settings.secondary_label }}</a>
+        {% if section.settings.secondary_label != blank and secondary_url != blank %}
+          <a class="bavell-btn bavell-btn--outline" href="{{ secondary_url }}">{{ section.settings.secondary_label }}</a>
         {% endif %}
       </div>
     </div>
@@ -70,8 +75,7 @@
     {
       "type": "url",
       "id": "primary_url",
-      "label": "Primary button URL",
-      "default": "/collections"
+      "label": "Primary button URL"
     },
     {
       "type": "text",
@@ -82,8 +86,7 @@
     {
       "type": "url",
       "id": "secondary_url",
-      "label": "Secondary button URL",
-      "default": "/pages/wholesale"
+      "label": "Secondary button URL"
     },
     {
       "type": "range",

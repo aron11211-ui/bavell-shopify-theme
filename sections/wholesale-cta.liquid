@@ -1,4 +1,6 @@
 <section class="bavell-cta" style="--section-padding-top: {{ section.settings.padding_top }}px; --section-padding-bottom: {{ section.settings.padding_bottom }}px;">
+  {% assign cta_url = section.settings.url | default: '/pages/wholesale' %}
+
   <div class="bavell-shell bavell-cta__inner">
     <div>
       {% if section.settings.eyebrow != blank %}
@@ -8,8 +10,8 @@
         <h2>{{ section.settings.heading }}</h2>
       {% endif %}
     </div>
-    {% if section.settings.label != blank and section.settings.url != blank %}
-      <a class="bavell-btn bavell-btn--primary" href="{{ section.settings.url }}">{{ section.settings.label }}</a>
+    {% if section.settings.label != blank and cta_url != blank %}
+      <a class="bavell-btn bavell-btn--primary" href="{{ cta_url }}">{{ section.settings.label }}</a>
     {% endif %}
   </div>
 </section>
@@ -39,8 +41,7 @@
     {
       "type": "url",
       "id": "url",
-      "label": "Button URL",
-      "default": "/pages/wholesale"
+      "label": "Button URL"
     },
     {
       "type": "range",
