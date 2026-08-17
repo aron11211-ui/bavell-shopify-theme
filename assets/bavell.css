@@ -161,10 +161,15 @@ select {
 }
 
 .bavell-logo {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.bavell-logo__image {
+  display: block;
+  width: clamp(142px, 13vw, 178px);
+  height: auto;
 }
 
 .bavell-nav {
@@ -561,7 +566,7 @@ select {
 }
 
 body {
-  font-family: "Inter", "Avenir Next", Arial, Helvetica, sans-serif;
+  font-family: "Poppins", "Inter", "Avenir Next", Arial, Helvetica, sans-serif;
   background: #F4F2EE;
 }
 
@@ -624,9 +629,6 @@ body {
 .bavell-logo {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  font-size: 17px;
-  letter-spacing: 0.46em;
   line-height: 1;
 }
 
@@ -1135,9 +1137,8 @@ body {
     font-size: 24px;
   }
 
-  .bavell-logo__text {
-    font-size: 16px;
-    letter-spacing: 0.4em;
+  .bavell-logo__image {
+    width: 142px;
   }
 
   .bavell-menu-toggle {
@@ -1439,11 +1440,11 @@ body {
   }
 
   .bavell-logo {
-    gap: 11px;
+    flex: 0 0 auto;
   }
 
-  .bavell-logo__text {
-    letter-spacing: 0.35em;
+  .bavell-logo__image {
+    width: 144px;
   }
 
   .bavell-nav {
