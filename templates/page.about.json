@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "main": {
+      "type": "bavell-about-page",
+      "blocks": {
+        "sourcing": {
+          "type": "principle",
+          "settings": {
+            "icon": "globe",
+            "heading": "Careful sourcing",
+            "text": "Bavell focuses on products selected for professional channels and considered presentation."
+          }
+        },
+        "quality": {
+          "type": "principle",
+          "settings": {
+            "icon": "shield",
+            "heading": "Quality focus",
+            "text": "The brand emphasizes clarity, durability, and a premium buyer experience."
+          }
+        },
+        "relationships": {
+          "type": "principle",
+          "settings": {
+            "icon": "partners",
+            "heading": "Long-term relationships",
+            "text": "Bavell is designed for wholesale partnerships that can grow over time."
+          }
+        }
+      },
+      "block_order": [
+        "sourcing",
+        "quality",
+        "relationships"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

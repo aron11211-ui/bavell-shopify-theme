@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "main": {
+      "type": "bavell-resources-page",
+      "blocks": {
+        "catalog": {
+          "type": "resource",
+          "settings": {
+            "kicker": "Catalog",
+            "heading": "Product catalog",
+            "text": "Placeholder for the finalized Bavell product catalog PDF.",
+            "placeholder_label": "PDF needed"
+          }
+        },
+        "specs": {
+          "type": "resource",
+          "settings": {
+            "kicker": "Specifications",
+            "heading": "Product specifications",
+            "text": "Material, dimensions, capacity, finish, packaging, and case-pack details will be added as SKU data is finalized.",
+            "placeholder_label": "Data needed"
+          }
+        },
+        "ordering": {
+          "type": "resource",
+          "settings": {
+            "kicker": "Ordering",
+            "heading": "Ordering information",
+            "text": "Prepared for wholesale ordering process notes and account requirements.",
+            "placeholder_label": "Coming soon"
+          }
+        },
+        "shipping": {
+          "type": "resource",
+          "settings": {
+            "kicker": "Shipping",
+            "heading": "Shipping information",
+            "text": "Prepared for approved shipping policies and fulfillment details.",
+            "placeholder_label": "Coming soon"
+          }
+        },
+        "care": {
+          "type": "resource",
+          "settings": {
+            "kicker": "Care",
+            "heading": "Care information",
+            "text": "Prepared for product care and handling guidance.",
+            "placeholder_label": "Coming soon"
+          }
+        },
+        "faq": {
+          "type": "resource",
+          "settings": {
+            "kicker": "FAQ",
+            "heading": "Frequently asked questions",
+            "text": "Prepared for common buyer questions once policies and catalog details are confirmed.",
+            "placeholder_label": "Coming soon"
+          }
+        }
+      },
+      "block_order": [
+        "catalog",
+        "specs",
+        "ordering",
+        "shipping",
+        "care",
+        "faq"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

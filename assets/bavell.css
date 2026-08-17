@@ -1654,3 +1654,467 @@ body {
     padding: 42px 0 30px;
   }
 }
+
+/* Phase 3 core storefront pages */
+.bavell-page-hero {
+  background: var(--bavell-ink);
+  color: var(--bavell-white);
+}
+
+.bavell-page-hero__inner {
+  max-width: 920px;
+  padding-block: 34px 22px;
+}
+
+.bavell-page-hero h1,
+.bavell-catalog-hero h1,
+.bavell-product h1 {
+  margin: 10px 0 18px;
+  font-size: clamp(42px, 5vw, 76px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.bavell-page-hero p:not(.bavell-eyebrow),
+.bavell-catalog-hero p,
+.bavell-page-cta p {
+  max-width: 660px;
+  color: #D7DEE6;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.bavell-content-band {
+  background: #F8F7F4;
+  border-bottom: 1px solid var(--bavell-line);
+}
+
+.bavell-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1fr);
+  gap: clamp(34px, 6vw, 86px);
+  align-items: start;
+}
+
+.bavell-editorial-grid h2,
+.bavell-contact h2,
+.bavell-page-cta h2 {
+  margin: 8px 0 0;
+  color: var(--bavell-ink);
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.bavell-editorial-grid .rte,
+.bavell-editorial-grid p,
+.bavell-contact p {
+  color: var(--bavell-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.bavell-buyer-list,
+.bavell-feature-grid,
+.bavell-resource-grid,
+.bavell-product-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.bavell-buyer-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bavell-buyer-list__item,
+.bavell-feature,
+.bavell-resource-card,
+.bavell-product-card,
+.bavell-empty-state,
+.bavell-product__notice,
+.bavell-specs {
+  border: 1px solid rgba(7, 18, 30, 0.1);
+  border-radius: var(--bavell-radius);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 12px 30px rgba(7, 18, 30, 0.05);
+}
+
+.bavell-buyer-list__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 78px;
+  padding: 18px;
+  color: var(--bavell-ink);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bavell-buyer-list__item svg,
+.bavell-feature svg {
+  width: 34px;
+  height: 34px;
+  color: var(--bavell-gold);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.bavell-feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bavell-feature,
+.bavell-resource-card,
+.bavell-empty-state {
+  padding: 30px;
+}
+
+.bavell-feature h2,
+.bavell-feature h3,
+.bavell-resource-card h2,
+.bavell-product-card h3 {
+  margin: 16px 0 10px;
+  color: var(--bavell-ink);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bavell-feature p,
+.bavell-resource-card p,
+.bavell-product-card p,
+.bavell-empty-state p,
+.bavell-product__description,
+.bavell-product__notice span,
+.bavell-specs p {
+  color: var(--bavell-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.bavell-page-cta {
+  background: linear-gradient(90deg, #F5EFE5, #FFFFFF);
+}
+
+.bavell-page-cta__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.bavell-page-cta p {
+  color: var(--bavell-muted);
+}
+
+.bavell-catalog-hero {
+  background: linear-gradient(180deg, #FBFAF7, #F0EAE0);
+}
+
+.bavell-catalog-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.78fr) minmax(420px, 1fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: center;
+}
+
+.bavell-catalog-hero p {
+  color: var(--bavell-muted);
+}
+
+.bavell-catalog-hero__image {
+  overflow: hidden;
+  aspect-ratio: 1.65 / 1;
+  border-radius: var(--bavell-radius);
+  background: var(--bavell-neutral);
+}
+
+.bavell-catalog-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bavell-catalog {
+  background: var(--bavell-white);
+}
+
+.bavell-product-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bavell-product-card {
+  overflow: hidden;
+  background: #F8F6F2;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.bavell-product-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 154, 82, 0.28);
+  box-shadow: 0 16px 34px rgba(7, 18, 30, 0.1);
+}
+
+.bavell-product-card__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.12 / 1;
+  background: var(--bavell-neutral);
+}
+
+.bavell-product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+.bavell-product-card:hover .bavell-product-card__media img {
+  transform: scale(1.045);
+}
+
+.bavell-product-card__body {
+  padding: 24px;
+}
+
+.bavell-product-card__meta,
+.bavell-product__sku,
+.bavell-resource-card__status {
+  margin: 0;
+  color: var(--bavell-gold-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bavell-product-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.bavell-product {
+  background: #FBFAF7;
+}
+
+.bavell-product__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.82fr);
+  gap: clamp(34px, 5vw, 74px);
+  align-items: start;
+}
+
+.bavell-product__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bavell-product__media {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: var(--bavell-neutral);
+}
+
+.bavell-product__media--primary {
+  grid-column: 1 / -1;
+  aspect-ratio: 1.35 / 1;
+}
+
+.bavell-product__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bavell-product__summary {
+  position: sticky;
+  top: 96px;
+}
+
+.bavell-product__description {
+  margin-bottom: 22px;
+}
+
+.bavell-product__notice,
+.bavell-specs {
+  padding: 22px;
+  margin: 22px 0;
+}
+
+.bavell-product__notice strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--bavell-ink);
+}
+
+.bavell-specs h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.bavell-specs div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.5fr) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--bavell-line);
+}
+
+.bavell-specs dt,
+.bavell-specs dd {
+  margin: 0;
+}
+
+.bavell-specs dt {
+  color: var(--bavell-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bavell-specs dd {
+  color: var(--bavell-ink);
+}
+
+.bavell-resource-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bavell-contact {
+  background: #FBFAF7;
+}
+
+.bavell-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.62fr) minmax(360px, 1fr);
+  gap: clamp(34px, 6vw, 88px);
+  align-items: start;
+}
+
+.bavell-form {
+  display: grid;
+  gap: 12px;
+  padding: 30px;
+  border: 1px solid var(--bavell-line);
+  border-radius: var(--bavell-radius);
+  background: var(--bavell-white);
+  box-shadow: 0 18px 42px rgba(7, 18, 30, 0.07);
+}
+
+.bavell-form label {
+  color: var(--bavell-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.bavell-form input,
+.bavell-form select,
+.bavell-form textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid rgba(7, 18, 30, 0.18);
+  border-radius: var(--bavell-radius-sm);
+  padding: 11px 12px;
+  background: #FBFAF7;
+  color: var(--bavell-ink);
+}
+
+.bavell-form textarea {
+  min-height: 148px;
+  resize: vertical;
+}
+
+.bavell-form__success {
+  margin: 0 0 10px;
+  color: var(--bavell-ink);
+  font-weight: 700;
+}
+
+.bavell-policy {
+  background: var(--bavell-white);
+}
+
+.bavell-policy__content {
+  max-width: 840px;
+}
+
+.bavell-policy__content h2,
+.bavell-policy__content h3 {
+  color: var(--bavell-ink);
+}
+
+@media (max-width: 1024px) {
+  .bavell-feature-grid,
+  .bavell-resource-grid,
+  .bavell-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bavell-product__grid,
+  .bavell-catalog-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bavell-product__summary {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .bavell-page-hero h1,
+  .bavell-catalog-hero h1,
+  .bavell-product h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  .bavell-editorial-grid,
+  .bavell-contact__grid,
+  .bavell-page-cta__inner {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .bavell-buyer-list,
+  .bavell-feature-grid,
+  .bavell-resource-grid,
+  .bavell-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bavell-product__gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .bavell-product__media--primary,
+  .bavell-catalog-hero__image {
+    aspect-ratio: 1.05 / 1;
+  }
+
+  .bavell-form,
+  .bavell-feature,
+  .bavell-resource-card,
+  .bavell-empty-state {
+    padding: 22px;
+  }
+
+  .bavell-specs div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

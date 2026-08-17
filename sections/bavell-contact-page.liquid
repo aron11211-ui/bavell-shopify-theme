@@ -1,0 +1,66 @@
+<section class="bavell-page-hero bavell-section">
+  <div class="bavell-shell bavell-page-hero__inner">
+    <p class="bavell-eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+  </div>
+</section>
+
+<section class="bavell-section bavell-contact">
+  <div class="bavell-shell bavell-contact__grid">
+    <div>
+      <p class="bavell-eyebrow">{{ section.settings.form_eyebrow }}</p>
+      <h2>{{ section.settings.form_heading }}</h2>
+      <p>{{ section.settings.form_text }}</p>
+    </div>
+
+    {% form 'contact', class: 'bavell-form' %}
+      {% if form.posted_successfully? %}
+        <p class="bavell-form__success" tabindex="-1">{{ section.settings.success_message }}</p>
+      {% endif %}
+      {{ form.errors | default_errors }}
+
+      <label for="ContactFormName">Name</label>
+      <input id="ContactFormName" type="text" name="contact[name]" autocomplete="name" required>
+
+      <label for="ContactFormCompany">Company</label>
+      <input id="ContactFormCompany" type="text" name="contact[Company]" autocomplete="organization">
+
+      <label for="ContactFormEmail">Email</label>
+      <input id="ContactFormEmail" type="email" name="contact[email]" autocomplete="email" required>
+
+      <label for="ContactFormPhone">Phone</label>
+      <input id="ContactFormPhone" type="tel" name="contact[Phone]" autocomplete="tel">
+
+      <label for="ContactFormBusinessType">Business type</label>
+      <select id="ContactFormBusinessType" name="contact[Business type]">
+        <option>Funeral Home</option>
+        <option>Crematory</option>
+        <option>Cemetery</option>
+        <option>Distributor</option>
+        <option>Other</option>
+      </select>
+
+      <label for="ContactFormMessage">Message</label>
+      <textarea id="ContactFormMessage" name="contact[body]" rows="6" required></textarea>
+
+      <button class="bavell-btn bavell-btn--primary" type="submit">{{ section.settings.submit_label }}</button>
+    {% endform %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Hero eyebrow", "default": "Contact" },
+    { "type": "text", "id": "heading", "label": "Hero heading", "default": "Start a Bavell conversation" },
+    { "type": "textarea", "id": "text", "label": "Hero text", "default": "Use the form below for wholesale inquiries, catalog requests, product questions, and partnership conversations." },
+    { "type": "text", "id": "form_eyebrow", "label": "Form eyebrow", "default": "Wholesale Inquiry" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Tell us about your business" },
+    { "type": "textarea", "id": "form_text", "label": "Form text", "default": "Bavell will use your message to understand your needs and prepare an appropriate next step." },
+    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Send Inquiry" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you. Your inquiry has been received." }
+  ]
+}
+{% endschema %}

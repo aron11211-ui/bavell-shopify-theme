@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "blocks": {
+        "classic": {
+          "type": "collection",
+          "settings": {
+            "title": "Classic Collection",
+            "text": "Timeless wooden urn designs with enduring simplicity.",
+            "link_label": "View Collection",
+            "url": "/collections/classic-collection"
+          }
+        },
+        "heritage": {
+          "type": "collection",
+          "settings": {
+            "title": "Heritage Collection",
+            "text": "Traditional forms with warm finishes and dignified presence.",
+            "link_label": "View Collection",
+            "url": "/collections/heritage-collection"
+          }
+        },
+        "modern": {
+          "type": "collection",
+          "settings": {
+            "title": "Modern Collection",
+            "text": "Clean silhouettes prepared for contemporary memorial spaces.",
+            "link_label": "View Collection",
+            "url": "/collections/modern-collection"
+          }
+        }
+      },
+      "block_order": [
+        "classic",
+        "heritage",
+        "modern"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

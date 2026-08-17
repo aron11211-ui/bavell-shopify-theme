@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "bavell-policy-page",
+      "settings": {
+        "eyebrow": "Privacy",
+        "heading": "Privacy Policy",
+        "text": "This page is prepared for Bavell's approved privacy policy.",
+        "policy_source": "privacy"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

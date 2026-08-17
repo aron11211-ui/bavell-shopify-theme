@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "bavell-policy-page",
+      "settings": {
+        "eyebrow": "Terms",
+        "heading": "Terms & Conditions",
+        "text": "This page is prepared for Bavell's approved terms and conditions.",
+        "policy_source": "terms"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -56,7 +56,8 @@
           "settings": {
             "title": "Classic Collection",
             "text": "Timeless designs with enduring beauty.",
-            "link_label": "View Collection"
+            "link_label": "View Collection",
+            "url": "/collections/classic-collection"
           }
         },
         "heritage": {
@@ -64,7 +65,8 @@
           "settings": {
             "title": "Heritage Collection",
             "text": "Traditional craftsmanship for a lasting tribute.",
-            "link_label": "View Collection"
+            "link_label": "View Collection",
+            "url": "/collections/heritage-collection"
           }
         },
         "modern": {
@@ -72,7 +74,8 @@
           "settings": {
             "title": "Modern Collection",
             "text": "Contemporary style. Meaningful details.",
-            "link_label": "View Collection"
+            "link_label": "View Collection",
+            "url": "/collections/modern-collection"
           }
         }
       },

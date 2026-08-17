@@ -1,0 +1,54 @@
+<section class="bavell-page-hero bavell-section">
+  <div class="bavell-shell bavell-page-hero__inner">
+    <p class="bavell-eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p>{{ section.settings.text }}</p>
+  </div>
+</section>
+
+<section class="bavell-section bavell-content-band">
+  <div class="bavell-shell bavell-editorial-grid">
+    <div>
+      <p class="bavell-eyebrow">{{ section.settings.positioning_eyebrow }}</p>
+      <h2>{{ section.settings.positioning_heading }}</h2>
+    </div>
+    <div class="rte">{{ section.settings.positioning_text }}</div>
+  </div>
+</section>
+
+<section class="bavell-section">
+  <div class="bavell-shell bavell-feature-grid">
+    {% for block in section.blocks %}
+      <article class="bavell-feature" {{ block.shopify_attributes }}>
+        {% render 'bavell-icon', icon: block.settings.icon %}
+        <h2>{{ block.settings.heading }}</h2>
+        <p>{{ block.settings.text }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Hero eyebrow", "default": "About Bavell" },
+    { "type": "text", "id": "heading", "label": "Hero heading", "default": "Global import. Endless possibilities." },
+    { "type": "textarea", "id": "text", "label": "Hero text", "default": "Bavell is an import and wholesale distribution company focused on carefully sourced products, refined presentation, and long-term business relationships." },
+    { "type": "text", "id": "positioning_eyebrow", "label": "Positioning eyebrow", "default": "Our Direction" },
+    { "type": "text", "id": "positioning_heading", "label": "Positioning heading", "default": "Built beyond one category" },
+    { "type": "richtext", "id": "positioning_text", "label": "Positioning text", "default": "<p>Bavell begins with premium memorial products for professional buyers while maintaining a broader wholesale architecture for future product categories.</p><p>The brand is guided by quality, reliability, clear communication, and thoughtful global sourcing.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "principle",
+      "name": "Principle",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "globe", "options": [{ "value": "globe", "label": "Globe" }, { "value": "shield", "label": "Shield" }, { "value": "box", "label": "Box" }, { "value": "partners", "label": "Partners" }] },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Careful sourcing" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Products are selected and presented with professional buyers in mind." }
+      ]
+    }
+  ]
+}
+{% endschema %}

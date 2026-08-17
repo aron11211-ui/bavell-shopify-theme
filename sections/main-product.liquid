@@ -1,0 +1,105 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign first_collection = product.collections.first
+  assign inquiry_url = section.settings.inquiry_url | default: '/pages/wholesale'
+  assign material = product.metafields.custom.material.value
+  assign finish = product.metafields.custom.finish.value
+  assign dimensions = product.metafields.custom.dimensions.value
+  assign capacity = product.metafields.custom.capacity.value
+  assign case_pack = product.metafields.custom.case_pack.value
+  assign packaging = product.metafields.custom.packaging.value
+  assign personalization = product.metafields.custom.personalization.value
+%}
+
+<section class="bavell-product bavell-section">
+  <div class="bavell-shell bavell-product__grid">
+    <div class="bavell-product__gallery">
+      {% if product.media.size > 0 %}
+        {% for media in product.media %}
+          {% liquid
+            assign media_loading = 'lazy'
+            if forloop.first
+              assign media_loading = 'eager'
+            endif
+          %}
+          <div class="bavell-product__media{% if forloop.first %} bavell-product__media--primary{% endif %}">
+            {{ media.preview_image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: media.alt | default: product.title, loading: media_loading }}
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="bavell-product__media bavell-product__media--primary">
+          <img src="{{ 'bavell-urn-hero.png' | asset_url }}" alt="{{ product.title | escape }}" width="1536" height="1024">
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="bavell-product__summary">
+      {% if first_collection != blank %}
+        <p class="bavell-eyebrow">{{ first_collection.title }}</p>
+      {% endif %}
+      <h1>{{ product.title }}</h1>
+      {% if current_variant.sku != blank %}
+        <p class="bavell-product__sku">SKU {{ current_variant.sku }}</p>
+      {% endif %}
+
+      {% if product.description != blank %}
+        <div class="bavell-product__description rte">{{ product.description }}</div>
+      {% endif %}
+
+      <div class="bavell-product__notice">
+        <strong>{{ section.settings.availability_heading }}</strong>
+        <span>{{ section.settings.availability_text }}</span>
+      </div>
+
+      <a class="bavell-btn bavell-btn--primary" href="{{ inquiry_url }}">{{ section.settings.inquiry_label }}</a>
+
+      <div class="bavell-specs" aria-label="Product specifications">
+        <h2>{{ section.settings.specs_heading }}</h2>
+        {% if material != blank %}<div><dt>Material</dt><dd>{{ material }}</dd></div>{% endif %}
+        {% if finish != blank %}<div><dt>Finish</dt><dd>{{ finish }}</dd></div>{% endif %}
+        {% if dimensions != blank %}<div><dt>Dimensions</dt><dd>{{ dimensions }}</dd></div>{% endif %}
+        {% if capacity != blank %}<div><dt>Capacity</dt><dd>{{ capacity }}</dd></div>{% endif %}
+        {% if case_pack != blank %}<div><dt>Case pack</dt><dd>{{ case_pack }}</dd></div>{% endif %}
+        {% if packaging != blank %}<div><dt>Packaging</dt><dd>{{ packaging }}</dd></div>{% endif %}
+        {% if personalization != blank %}<div><dt>Personalization</dt><dd>{{ personalization }}</dd></div>{% endif %}
+        {% if material == blank and finish == blank and dimensions == blank and capacity == blank and case_pack == blank and packaging == blank and personalization == blank %}
+          <p>{{ section.settings.empty_specs_text }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if first_collection != blank and first_collection.products_count > 1 %}
+  <section class="bavell-section bavell-related">
+    <div class="bavell-shell">
+      <div class="bavell-section-title bavell-section-title--left">
+        <p class="bavell-eyebrow">{{ section.settings.related_eyebrow }}</p>
+        <h2>{{ section.settings.related_heading }}</h2>
+      </div>
+      <div class="bavell-product-grid">
+        {% for related_product in first_collection.products limit: 4 %}
+          {% unless related_product.id == product.id %}
+            {% render 'bavell-product-card', product: related_product, inquiry_url: inquiry_url %}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    { "type": "text", "id": "availability_heading", "label": "Availability heading", "default": "Wholesale availability" },
+    { "type": "textarea", "id": "availability_text", "label": "Availability text", "default": "Public pricing is not displayed. Approved wholesale partners can request current pricing, case packs, and availability." },
+    { "type": "text", "id": "inquiry_label", "label": "Inquiry button label", "default": "Request Wholesale Pricing" },
+    { "type": "url", "id": "inquiry_url", "label": "Inquiry URL" },
+    { "type": "text", "id": "specs_heading", "label": "Specifications heading", "default": "Product Specifications" },
+    { "type": "textarea", "id": "empty_specs_text", "label": "Missing specifications text", "default": "Detailed product specifications are available on request and will appear here once the catalog data is finalized." },
+    { "type": "text", "id": "related_eyebrow", "label": "Related eyebrow", "default": "Related Products" },
+    { "type": "text", "id": "related_heading", "label": "Related heading", "default": "Explore the Collection" }
+  ]
+}
+{% endschema %}

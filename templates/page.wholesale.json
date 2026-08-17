@@ -1,0 +1,92 @@
+{
+  "sections": {
+    "main": {
+      "type": "bavell-wholesale-page",
+      "blocks": {
+        "funeral_homes": {
+          "type": "buyer",
+          "settings": {
+            "icon": "partners",
+            "label": "Funeral homes"
+          }
+        },
+        "crematories": {
+          "type": "buyer",
+          "settings": {
+            "icon": "shield",
+            "label": "Crematories"
+          }
+        },
+        "cemeteries": {
+          "type": "buyer",
+          "settings": {
+            "icon": "globe",
+            "label": "Cemeteries"
+          }
+        },
+        "distributors": {
+          "type": "buyer",
+          "settings": {
+            "icon": "box",
+            "label": "Distributors"
+          }
+        },
+        "quality": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "heading": "Premium product quality",
+            "text": "A refined catalog built for professional presentation."
+          }
+        },
+        "supply": {
+          "type": "benefit",
+          "settings": {
+            "icon": "box",
+            "heading": "Dependable supply",
+            "text": "A wholesale structure prepared for consistent ordering and catalog growth."
+          }
+        },
+        "ordering": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cart",
+            "heading": "Straightforward ordering",
+            "text": "A clear inquiry path today, with account workflow support planned for later."
+          }
+        },
+        "fulfillment": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "heading": "Professional fulfillment",
+            "text": "Product information and business communication organized for B2B buyers."
+          }
+        },
+        "partnership": {
+          "type": "benefit",
+          "settings": {
+            "icon": "partners",
+            "heading": "Responsive partnership",
+            "text": "Built around long-term relationships with qualified wholesale customers."
+          }
+        }
+      },
+      "block_order": [
+        "funeral_homes",
+        "crematories",
+        "cemeteries",
+        "distributors",
+        "quality",
+        "supply",
+        "ordering",
+        "fulfillment",
+        "partnership"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

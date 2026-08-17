@@ -14,9 +14,25 @@ The customer-facing brand mark is `BAVELL`. Do not use "LLC" in storefront brand
 - `config/` - Shopify theme settings schema and settings data.
 - `layout/` - Shopify layout files, including `theme.liquid`.
 - `locales/` - Translation JSON files.
-- `sections/` - Reusable Shopify sections for the homepage and global header/footer.
-- `snippets/` - Shared Liquid partials used by sections.
-- `templates/` - JSON templates that compose sections into pages.
+- `sections/` - Reusable Shopify sections for the homepage, core pages, product views, collection views, and global header/footer.
+- `snippets/` - Shared Liquid partials used by sections, including product cards and icon markup.
+- `templates/` - JSON templates that compose the homepage, products, collections, and public pages.
+
+## Public Storefront Pages
+
+Phase 3 adds Shopify templates for the public Bavell site:
+
+- Products landing: `templates/list-collections.json`
+- Collection pages: `templates/collection.json`
+- Product detail pages: `templates/product.json`
+- Wholesale: `templates/page.wholesale.json`
+- About: `templates/page.about.json`
+- Resources: `templates/page.resources.json`
+- Contact: `templates/page.contact.json`
+- Privacy: `templates/page.privacy.json`
+- Terms: `templates/page.terms.json`
+
+Create matching Shopify Admin pages with handles such as `wholesale`, `about`, `resources`, `contact`, `privacy`, and `terms`, then assign the corresponding theme template.
 
 ## Local Development
 
@@ -53,6 +69,34 @@ Bavell brand tokens are defined in `assets/bavell.css` under `:root`.
 - Charcoal: `#1E1E1E`
 - Light neutral: `#E7E5E0`
 
+## Product Data Architecture
+
+Product pages read structured specifications from product metafields in the `custom` namespace:
+
+- `custom.material`
+- `custom.finish`
+- `custom.dimensions`
+- `custom.capacity`
+- `custom.case_pack`
+- `custom.packaging`
+- `custom.personalization`
+
+Wholesale pricing is intentionally not displayed publicly. Product and collection templates route visitors toward wholesale inquiry CTAs until Shopify B2B customer logic is implemented.
+
+## Assets And Data Needed
+
+The theme is prepared for production content, but these Bavell inputs are still needed before launch:
+
+- Final SVG logo files, including light and dark lockups plus icon-only mark.
+- Product hero photography.
+- Individual product photography and gallery images.
+- Final SKU list.
+- Product specifications for material, finish, dimensions, capacity, packaging, and personalization.
+- Case-pack information.
+- Final catalog PDF.
+- Approved ordering, shipping, privacy, and terms content.
+- Confirmed contact information for public display, if Bavell wants any contact details shown beyond the form.
+
 ## Next Phase
 
-`CODEX_BRIEF.md` remains the design and build specification for the next homepage visual implementation phase. This initialization focuses on repository setup, Shopify validity, editor support, accessibility, and build hygiene.
+`CODEX_BRIEF.md` remains the design and build specification. The current foundation supports homepage refinement, core public pages, product architecture, and collection/catalog expansion without adding custom B2B authorization logic yet.
