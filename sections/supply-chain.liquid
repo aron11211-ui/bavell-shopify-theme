@@ -6,6 +6,7 @@
     <div class="bavell-supply__flow">
       {% for block in section.blocks %}
         <div class="bavell-step" {{ block.shopify_attributes }}>
+          <span class="bavell-step__number">0{{ forloop.index }}</span>
           {% if block.settings.heading != blank %}
             <strong>{{ block.settings.heading }}</strong>
           {% endif %}

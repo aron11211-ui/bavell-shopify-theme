@@ -1,10 +1,38 @@
 <footer class="bavell-footer">
-  <div class="bavell-shell bavell-footer__inner">
-    <div class="bavell-logo">{{ section.settings.logo_text | default: 'BAVELL' }}</div>
-    {% if section.settings.tagline != blank %}
-      <small>{{ section.settings.tagline }}</small>
-    {% endif %}
-    <small>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: 'Bavell' }}</small>
+  {% liquid
+    assign products_url = section.settings.products_url | default: routes.collections_url
+    assign wholesale_url = section.settings.wholesale_url | default: '/pages/wholesale'
+    assign about_url = section.settings.about_url | default: '/pages/about'
+    assign resources_url = section.settings.resources_url | default: '/pages/resources'
+    assign contact_url = section.settings.contact_url | default: '/pages/contact'
+    assign privacy_url = section.settings.privacy_url | default: '/policies/privacy-policy'
+    assign terms_url = section.settings.terms_url | default: '/policies/terms-of-service'
+  %}
+
+  <div class="bavell-shell bavell-footer__grid">
+    <div class="bavell-footer__brand">
+      <div class="bavell-logo">
+        <span class="bavell-logo__mark" aria-hidden="true">B</span>
+        <span class="bavell-logo__text">{{ section.settings.logo_text | default: 'BAVELL' }}</span>
+      </div>
+      {% if section.settings.tagline != blank %}
+        <p>{{ section.settings.tagline }}</p>
+      {% endif %}
+    </div>
+
+    <nav class="bavell-footer__nav" aria-label="Footer">
+      <a href="{{ products_url }}">Products</a>
+      <a href="{{ wholesale_url }}">Wholesale</a>
+      <a href="{{ about_url }}">About</a>
+      <a href="{{ resources_url }}">Resources</a>
+      <a href="{{ contact_url }}">Contact</a>
+      <a href="{{ privacy_url }}">Privacy</a>
+      <a href="{{ terms_url }}">Terms</a>
+    </nav>
+
+    <div class="bavell-footer__meta">
+      <small>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: 'Bavell' }}</small>
+    </div>
   </div>
 </footer>
 
@@ -29,6 +57,41 @@
       "id": "copyright_name",
       "label": "Copyright name",
       "default": "Bavell"
+    },
+    {
+      "type": "url",
+      "id": "products_url",
+      "label": "Products URL"
+    },
+    {
+      "type": "url",
+      "id": "wholesale_url",
+      "label": "Wholesale URL"
+    },
+    {
+      "type": "url",
+      "id": "about_url",
+      "label": "About URL"
+    },
+    {
+      "type": "url",
+      "id": "resources_url",
+      "label": "Resources URL"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "Contact URL"
+    },
+    {
+      "type": "url",
+      "id": "privacy_url",
+      "label": "Privacy URL"
+    },
+    {
+      "type": "url",
+      "id": "terms_url",
+      "label": "Terms URL"
     }
   ]
 }

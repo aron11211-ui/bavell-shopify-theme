@@ -432,6 +432,13 @@ select {
   color: #9AA6B2;
 }
 
+.bavell-footer__grid,
+.bavell-footer__brand,
+.bavell-footer__nav,
+.bavell-footer__meta {
+  display: contents;
+}
+
 @media (max-width: 1024px) {
   .bavell-nav {
     gap: 20px;
@@ -1067,6 +1074,11 @@ body {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: 22px;
+    scrollbar-width: none;
+  }
+
+  .bavell-collections__grid::-webkit-scrollbar {
+    display: none;
   }
 
   .bavell-card {
@@ -1194,5 +1206,450 @@ body {
 
   .bavell-cta__inner {
     min-height: 130px;
+  }
+}
+
+/* Phase 2 visual QA refinement */
+:root {
+  --bavell-radius: 4px;
+  --bavell-radius-sm: 3px;
+  --bavell-space-section: 64px;
+  --bavell-space-section-sm: 44px;
+  --bavell-line: rgba(13, 27, 42, 0.1);
+}
+
+.bavell-header {
+  backdrop-filter: saturate(115%) blur(10px);
+}
+
+.bavell-header__inner {
+  min-height: 68px;
+}
+
+.bavell-nav {
+  gap: clamp(22px, 2.7vw, 42px);
+}
+
+.bavell-nav a:not(.bavell-btn) {
+  position: relative;
+  padding-block: 28px;
+}
+
+.bavell-nav a:not(.bavell-btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 21px;
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: var(--bavell-gold);
+  transition: transform 0.18s ease;
+}
+
+.bavell-nav a:not(.bavell-btn):hover::after,
+.bavell-nav a:not(.bavell-btn):focus-visible::after {
+  transform: scaleX(1);
+}
+
+.bavell-hero__grid {
+  min-height: clamp(500px, 41vw, 600px);
+}
+
+.bavell-hero__copy {
+  padding-top: clamp(70px, 7vw, 120px);
+}
+
+.bavell-hero h1 {
+  max-width: 560px;
+  font-size: clamp(54px, 5vw, 76px);
+}
+
+.bavell-hero__actions {
+  top: auto;
+  bottom: 84px;
+}
+
+.bavell-pillars__grid {
+  min-height: 142px;
+}
+
+.bavell-pillar {
+  grid-template-columns: 58px minmax(0, 1fr);
+  min-height: 118px;
+  padding-block: 24px;
+}
+
+.bavell-pillar p {
+  max-width: 145px;
+}
+
+.bavell-pillar__body,
+.bavell-benefit__body {
+  min-width: 0;
+}
+
+.bavell-section-title {
+  margin-bottom: 38px;
+}
+
+.bavell-collections {
+  padding-top: 10px;
+}
+
+.bavell-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.bavell-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 154, 82, 0.28);
+  box-shadow: 0 16px 34px rgba(7, 18, 30, 0.1);
+}
+
+.bavell-card__image {
+  overflow: hidden;
+}
+
+.bavell-card__image img {
+  transform: scale(1.01);
+  transition: transform 0.28s ease;
+}
+
+.bavell-card:hover .bavell-card__image img {
+  transform: scale(1.045);
+}
+
+.bavell-benefits {
+  border-top: 1px solid var(--bavell-line);
+}
+
+.bavell-benefits__grid {
+  gap: clamp(22px, 3vw, 42px);
+}
+
+.bavell-benefit {
+  min-height: 92px;
+}
+
+.bavell-benefit p {
+  max-width: 220px;
+}
+
+.bavell-supply {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bavell-step__number {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--bavell-gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.bavell-step strong,
+.bavell-step span {
+  display: block;
+}
+
+.bavell-step:not(:last-child)::after {
+  top: -10px;
+  right: -10px;
+}
+
+.bavell-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.bavell-cta::before {
+  content: "B";
+  position: absolute;
+  left: 7%;
+  bottom: -48px;
+  color: rgba(255, 255, 255, 0.08);
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.bavell-cta__inner {
+  position: relative;
+  min-height: 112px;
+}
+
+.bavell-footer {
+  padding: 54px 0 34px;
+  background: #07121E;
+}
+
+.bavell-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.1fr) minmax(420px, 1.4fr) auto;
+  gap: 42px;
+  align-items: start;
+}
+
+.bavell-footer__brand,
+.bavell-footer__nav,
+.bavell-footer__meta {
+  display: block;
+}
+
+.bavell-footer__brand .bavell-logo {
+  margin-bottom: 18px;
+}
+
+.bavell-footer__brand p {
+  max-width: 300px;
+  margin: 0;
+  color: #B6C0CB;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.bavell-footer__nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+  gap: 14px 26px;
+}
+
+.bavell-footer__nav a {
+  color: #E6EBF0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bavell-footer__nav a:hover {
+  color: var(--bavell-gold);
+}
+
+.bavell-footer__meta {
+  text-align: right;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .bavell-shell {
+    width: min(calc(100% - 48px), 1360px);
+  }
+
+  .bavell-logo {
+    gap: 11px;
+  }
+
+  .bavell-logo__text {
+    letter-spacing: 0.35em;
+  }
+
+  .bavell-nav {
+    gap: 22px;
+  }
+
+  .bavell-nav a {
+    font-size: 10px;
+  }
+
+  .bavell-nav .bavell-btn {
+    padding-inline: 18px;
+  }
+
+  .bavell-hero__grid {
+    grid-template-columns: minmax(360px, 0.8fr) minmax(500px, 1.2fr);
+    min-height: 520px;
+  }
+
+  .bavell-hero__copy {
+    padding: 74px 30px 70px 48px;
+  }
+
+  .bavell-hero h1 {
+    font-size: 58px;
+  }
+
+  .bavell-hero__actions {
+    left: 48px;
+    bottom: 64px;
+  }
+
+  .bavell-hero__media {
+    height: auto;
+    min-height: 520px;
+  }
+
+  .bavell-benefits__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bavell-benefit {
+    display: block;
+  }
+
+  .bavell-footer__grid {
+    grid-template-columns: 1fr 1.4fr;
+  }
+
+  .bavell-footer__meta {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 900px) {
+  .bavell-header__inner {
+    min-height: 72px;
+  }
+
+  .bavell-nav {
+    inset: 72px 0 auto;
+    padding: 12px 28px 24px;
+    box-shadow: 0 18px 36px rgba(7, 18, 30, 0.24);
+  }
+
+  .bavell-nav a {
+    padding: 13px 0;
+  }
+
+  .bavell-nav .bavell-btn {
+    margin-top: 8px;
+  }
+
+  .bavell-hero__grid {
+    min-height: 0;
+  }
+
+  .bavell-hero__copy {
+    padding: 40px 34px 24px;
+  }
+
+  .bavell-hero h1 {
+    max-width: 650px;
+    margin-bottom: 38px;
+    font-size: clamp(50px, 8.8vw, 72px);
+  }
+
+  .bavell-hero p {
+    max-width: 440px;
+  }
+
+  .bavell-hero__media {
+    height: clamp(320px, 58vw, 440px);
+    min-height: 0;
+  }
+
+  .bavell-hero__actions {
+    padding-inline: 34px;
+  }
+
+  .bavell-pillars__grid {
+    min-height: 128px;
+  }
+
+  .bavell-benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  .bavell-supply .bavell-shell {
+    min-height: 0;
+  }
+
+  .bavell-supply__flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .bavell-step {
+    padding: 18px 0 18px 44px;
+    border-top: 1px solid rgba(201, 154, 82, 0.36);
+  }
+
+  .bavell-step::before {
+    top: 21px;
+    left: 6px;
+  }
+
+  .bavell-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    top: 36px;
+    bottom: -16px;
+    width: 1px;
+    height: auto;
+    background: rgba(201, 154, 82, 0.45);
+  }
+
+  .bavell-footer__grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .bavell-footer__nav {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  .bavell-footer__meta {
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .bavell-header__inner {
+    min-height: 70px;
+  }
+
+  .bavell-hero__copy {
+    padding: 31px 26px 20px;
+  }
+
+  .bavell-hero h1 {
+    font-size: clamp(38px, 10.5vw, 43px);
+  }
+
+  .bavell-hero__media {
+    height: 242px;
+  }
+
+  .bavell-hero__actions {
+    padding: 0 26px 22px;
+  }
+
+  .bavell-pillars__grid {
+    min-height: 116px;
+  }
+
+  .bavell-benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bavell-benefit {
+    min-height: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--bavell-line);
+  }
+
+  .bavell-supply .bavell-section-title {
+    padding-top: 86px;
+  }
+
+  .bavell-supply__map {
+    height: 92px;
+  }
+
+  .bavell-cta::before {
+    left: auto;
+    right: -18px;
+    bottom: -30px;
+    font-size: 120px;
+  }
+
+  .bavell-footer {
+    padding: 42px 0 30px;
   }
 }
