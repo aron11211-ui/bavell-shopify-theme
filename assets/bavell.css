@@ -539,7 +539,660 @@ select {
     padding-block: var(--section-padding-top, 54px) var(--section-padding-bottom, 54px);
   }
 
+.bavell-card__body {
+  padding: 18px;
+  }
+}
+
+/* Bavell visual implementation */
+:root {
+  --bavell-ink: #07121E;
+  --bavell-cream: #F3EEE5;
+  --bavell-card: #EDE7DC;
+  --bavell-gold-dark: #A9772E;
+  --bavell-shadow: 0 18px 50px rgba(7, 18, 30, 0.16);
+}
+
+body {
+  font-family: "Inter", "Avenir Next", Arial, Helvetica, sans-serif;
+  background: #F4F2EE;
+}
+
+.bavell-shell {
+  width: min(calc(100% - 108px), 1360px);
+}
+
+.bavell-btn {
+  min-height: 42px;
+  border-radius: 3px;
+  padding: 0 22px;
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  box-shadow: none;
+}
+
+.bavell-btn::after {
+  content: ">";
+  margin-left: 8px;
+  color: inherit;
+}
+
+.bavell-link::after {
+  content: ">";
+  margin-left: 8px;
+  color: inherit;
+}
+
+.bavell-btn--primary {
+  background: var(--bavell-ink);
+  border-color: var(--bavell-ink);
+}
+
+.bavell-btn--gold {
+  min-height: 44px;
+  background: linear-gradient(180deg, #D29B4A, #A86E25);
+  border-color: #BD8436;
+}
+
+.bavell-btn--outline {
+  background: rgba(255, 255, 255, 0.46);
+  border-color: var(--bavell-ink);
+}
+
+.bavell-eyebrow {
+  color: var(--bavell-gold-dark);
+  font-size: 13px;
+  letter-spacing: 0.13em;
+}
+
+.bavell-header {
+  background: var(--bavell-ink);
+  box-shadow: 0 10px 28px rgba(7, 18, 30, 0.18);
+}
+
+.bavell-header__inner {
+  min-height: 72px;
+}
+
+.bavell-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  letter-spacing: 0.46em;
+  line-height: 1;
+}
+
+.bavell-logo__mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  color: var(--bavell-white);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -0.12em;
+}
+
+.bavell-logo__mark::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: 2px;
+  width: 12px;
+  height: 8px;
+  transform: skewX(-25deg);
+  background: var(--bavell-gold);
+}
+
+.bavell-logo__text {
+  transform: translateY(1px);
+}
+
+.bavell-nav {
+  gap: 38px;
+}
+
+.bavell-nav a {
+  color: #F7F4EF;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bavell-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--bavell-cream);
+}
+
+.bavell-hero__grid {
+  position: relative;
+  grid-template-columns: minmax(360px, 0.8fr) minmax(600px, 1.35fr);
+  min-height: 390px;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.bavell-hero__copy {
+  z-index: 2;
+  padding: 64px 40px 58px 86px;
+}
+
+.bavell-hero h1 {
+  position: relative;
+  margin: 14px 0 44px;
+  color: var(--bavell-ink);
+  font-size: clamp(42px, 4.2vw, 72px);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.bavell-hero h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -23px;
+  width: 38px;
+  height: 2px;
+  background: var(--bavell-gold);
+}
+
+.bavell-hero p {
+  max-width: 340px;
+  margin: 0;
+  color: #17202B;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.bavell-hero__actions {
+  position: absolute;
+  left: 86px;
+  top: 464px;
+  z-index: 3;
+  margin: 0;
+}
+
+.bavell-hero__media {
+  min-height: 390px;
+  background: var(--bavell-cream);
+}
+
+.bavell-hero__media img {
+  object-position: center right;
+}
+
+.bavell-pillars {
+  background: var(--bavell-ink);
+}
+
+.bavell-pillars__grid {
+  min-height: 104px;
+  align-items: center;
+}
+
+.bavell-pillar {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  column-gap: 18px;
+  align-items: center;
+  min-height: 84px;
+  padding: 20px 28px;
+}
+
+.bavell-pillar__icon,
+.bavell-benefit__icon,
+.bavell-step__icon {
+  color: var(--bavell-gold);
+}
+
+.bavell-pillar__icon svg,
+.bavell-benefit__icon svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bavell-pillar h2 {
+  margin: 0 0 5px;
+  color: var(--bavell-white);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.bavell-pillar p {
+  max-width: 170px;
+  color: #E0E5EA;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.bavell-section {
+  padding-block: var(--section-padding-top, 50px) var(--section-padding-bottom, 50px);
+}
+
+.bavell-section-title {
+  margin-bottom: 30px;
+}
+
+.bavell-section-title h2 {
+  font-size: clamp(27px, 2.2vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.bavell-collections {
+  background: linear-gradient(180deg, #FBFAF7, #F1EEE8);
+}
+
+.bavell-collections__grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.bavell-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 168px;
+  border: 1px solid rgba(7, 18, 30, 0.08);
+  border-radius: 4px;
+  background: var(--bavell-card);
+  box-shadow: 0 8px 20px rgba(7, 18, 30, 0.04);
+}
+
+.bavell-card__image {
+  aspect-ratio: auto;
+  min-height: 168px;
+  background: #E9E0D2;
+}
+
+.bavell-card__image img {
+  object-fit: cover;
+}
+
+.bavell-card__fallback-image--1 {
+  object-position: 43% 58%;
+}
+
+.bavell-card__fallback-image--2 {
+  object-position: 58% 58%;
+}
+
+.bavell-card__fallback-image--3 {
+  object-position: 72% 58%;
+}
+
+.bavell-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 22px;
+}
+
+.bavell-card h3 {
+  color: var(--bavell-ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.bavell-card p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.bavell-link {
+  margin-top: auto;
+  color: var(--bavell-ink);
+  font-size: 11px;
+}
+
+.bavell-benefits {
+  background: #F8F7F4;
+}
+
+.bavell-benefits__grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.bavell-benefit {
+  display: grid;
+  grid-template-columns: 54px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  border: 0;
+  background: transparent;
+}
+
+.bavell-benefit__icon {
+  color: var(--bavell-ink);
+}
+
+.bavell-benefit h3 {
+  margin: 0 0 5px;
+  color: var(--bavell-ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.bavell-benefit p {
+  max-width: 190px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.bavell-supply {
+  position: relative;
+  overflow: hidden;
+  background: var(--bavell-ink);
+}
+
+.bavell-supply .bavell-shell {
+  position: relative;
+  min-height: 210px;
+}
+
+.bavell-supply__map {
+  position: absolute;
+  inset: 18px auto 18px 0;
+  width: 42%;
+  opacity: 0.34;
+  background-image: radial-gradient(circle, rgba(231, 229, 224, 0.56) 1px, transparent 1.6px);
+  background-size: 10px 10px;
+  mask-image: radial-gradient(ellipse at 42% 52%, #000 0 54%, transparent 72%);
+}
+
+.bavell-supply__map::after {
+  content: "";
+  position: absolute;
+  inset: 44% 4% auto 14%;
+  height: 2px;
+  transform: rotate(8deg);
+  background: linear-gradient(90deg, transparent, var(--bavell-gold), transparent);
+  box-shadow: 70px 18px 0 rgba(201, 154, 82, 0.5), 190px -12px 0 rgba(201, 154, 82, 0.4);
+}
+
+.bavell-supply .bavell-section-title {
+  margin-left: 42%;
+  margin-bottom: 28px;
+}
+
+.bavell-supply .bavell-section-title h2 {
+  color: var(--bavell-white);
+}
+
+.bavell-supply__flow {
+  margin-left: 42%;
+  margin-top: 0;
+  gap: 16px;
+}
+
+.bavell-step {
+  padding-top: 18px;
+  border-top: 1px solid rgba(201, 154, 82, 0.55);
+}
+
+.bavell-step::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--bavell-gold);
+  transform: rotate(45deg);
+}
+
+.bavell-step strong {
+  color: var(--bavell-white);
+  font-size: 10px;
+}
+
+.bavell-step span {
+  color: #D7DEE6;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.bavell-cta {
+  background: linear-gradient(90deg, #C48632, #D49B47);
+}
+
+.bavell-cta__inner {
+  min-height: 82px;
+}
+
+.bavell-cta h2 {
+  color: var(--bavell-white);
+  font-size: clamp(20px, 2vw, 30px);
+}
+
+.bavell-footer {
+  padding: 32px 0;
+}
+
+@media (min-width: 901px) {
+  body {
+    padding: 18px 0 0;
+  }
+
+  .shopify-section:first-of-type .bavell-header {
+    max-width: 1440px;
+    margin-inline: auto;
+    border-radius: 6px 6px 0 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .bavell-shell {
+    width: min(calc(100% - 44px), 1360px);
+  }
+
+  .bavell-header__inner {
+    min-height: 76px;
+  }
+
+  .bavell-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bavell-hero__copy {
+    padding: 40px 34px 18px;
+  }
+
+  .bavell-hero__media {
+    min-height: 260px;
+    order: 2;
+  }
+
+  .bavell-hero__media img {
+    object-position: 63% center;
+  }
+
+  .bavell-hero h1 {
+    max-width: 420px;
+    margin-bottom: 34px;
+    font-size: clamp(38px, 10vw, 56px);
+  }
+
+  .bavell-hero p {
+    max-width: 330px;
+    font-size: 14px;
+  }
+
+  .bavell-hero__actions {
+    position: static;
+    display: grid;
+    order: 3;
+    margin: 0;
+    padding: 0 28px 26px;
+  }
+
+  .bavell-pillars__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bavell-pillar {
+    display: block;
+    min-height: 112px;
+    padding: 20px 12px;
+    text-align: center;
+  }
+
+  .bavell-pillar__icon svg {
+    width: 36px;
+    height: 36px;
+    margin-inline: auto;
+  }
+
+  .bavell-pillar p {
+    display: none;
+  }
+
+  .bavell-collections__grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 22px;
+  }
+
+  .bavell-card {
+    min-width: min(82vw, 520px);
+    scroll-snap-align: center;
+  }
+
+  .bavell-benefits__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .bavell-supply__map,
+  .bavell-supply .bavell-section-title,
+  .bavell-supply__flow {
+    margin-left: 0;
+    width: auto;
+  }
+
+  .bavell-supply__map {
+    inset: 24px 0 auto;
+    height: 120px;
+    width: 100%;
+  }
+
+  .bavell-supply .bavell-section-title {
+    padding-top: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 0;
+  }
+
+  .bavell-nav {
+    inset: 76px 0 auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .bavell-shell {
+    width: min(calc(100% - 32px), 1360px);
+  }
+
+  .bavell-header__inner {
+    min-height: 74px;
+  }
+
+  .bavell-logo__mark {
+    width: 28px;
+    height: 28px;
+    font-size: 24px;
+  }
+
+  .bavell-logo__text {
+    font-size: 16px;
+    letter-spacing: 0.4em;
+  }
+
+  .bavell-menu-toggle {
+    border: 0;
+  }
+
+  .bavell-nav {
+    inset-block-start: 74px;
+  }
+
+  .bavell-hero__copy {
+    padding: 30px 28px 0;
+  }
+
+  .bavell-hero h1 {
+    font-size: 41px;
+  }
+
+  .bavell-hero__media {
+    min-height: 250px;
+  }
+
+  .bavell-hero__actions {
+    margin-bottom: 0;
+    padding: 0 28px 22px;
+  }
+
+  .bavell-pillars__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .bavell-pillar {
+    border-bottom: 0;
+    padding: 14px 4px 18px;
+  }
+
+  .bavell-pillar h2 {
+    font-size: 9px;
+  }
+
+  .bavell-card {
+    grid-template-columns: 48% 52%;
+    min-height: 134px;
+  }
+
+  .bavell-card__image {
+    min-height: 134px;
+  }
+
   .bavell-card__body {
-    padding: 18px;
+    padding: 18px 14px;
+  }
+
+  .bavell-card h3 {
+    font-size: 11px;
+  }
+
+  .bavell-card p,
+  .bavell-link {
+    font-size: 10px;
+  }
+
+  .bavell-benefit {
+    grid-template-columns: 60px 1fr;
+  }
+
+  .bavell-cta__inner {
+    min-height: 130px;
   }
 }

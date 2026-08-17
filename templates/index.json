@@ -6,18 +6,173 @@
     },
     "pillars": {
       "type": "brand-pillars",
+      "blocks": {
+        "global": {
+          "type": "pillar",
+          "settings": {
+            "icon": "globe",
+            "heading": "Global Sourcing",
+            "text": "Trusted manufacturers. Worldwide reach."
+          }
+        },
+        "quality": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "heading": "Premium Quality",
+            "text": "Carefully inspected. Built to honor."
+          }
+        },
+        "supply": {
+          "type": "pillar",
+          "settings": {
+            "icon": "box",
+            "heading": "Reliable Supply",
+            "text": "Consistent inventory. On-time delivery."
+          }
+        },
+        "partners": {
+          "type": "pillar",
+          "settings": {
+            "icon": "partners",
+            "heading": "Strong Partnerships",
+            "text": "Your success is our commitment."
+          }
+        }
+      },
+      "block_order": [
+        "global",
+        "quality",
+        "supply",
+        "partners"
+      ],
       "settings": {}
     },
     "collections": {
       "type": "featured-collections",
+      "blocks": {
+        "classic": {
+          "type": "collection",
+          "settings": {
+            "title": "Classic Collection",
+            "text": "Timeless designs with enduring beauty.",
+            "link_label": "View Collection"
+          }
+        },
+        "heritage": {
+          "type": "collection",
+          "settings": {
+            "title": "Heritage Collection",
+            "text": "Traditional craftsmanship for a lasting tribute.",
+            "link_label": "View Collection"
+          }
+        },
+        "modern": {
+          "type": "collection",
+          "settings": {
+            "title": "Modern Collection",
+            "text": "Contemporary style. Meaningful details.",
+            "link_label": "View Collection"
+          }
+        }
+      },
+      "block_order": [
+        "classic",
+        "heritage",
+        "modern"
+      ],
       "settings": {}
     },
     "benefits": {
       "type": "wholesale-benefits",
+      "blocks": {
+        "pricing": {
+          "type": "benefit",
+          "settings": {
+            "icon": "tag",
+            "heading": "Exclusive Pricing",
+            "text": "Competitive wholesale pricing for your business."
+          }
+        },
+        "ordering": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cart",
+            "heading": "Easy Ordering",
+            "text": "Simple process. Personal support."
+          }
+        },
+        "fulfillment": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "heading": "Dependable Fulfillment",
+            "text": "Fast processing and nationwide shipping."
+          }
+        },
+        "quality": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "heading": "Professional Quality",
+            "text": "Products your families can trust."
+          }
+        }
+      },
+      "block_order": [
+        "pricing",
+        "ordering",
+        "fulfillment",
+        "quality"
+      ],
       "settings": {}
     },
     "supply": {
       "type": "supply-chain",
+      "blocks": {
+        "manufacturing": {
+          "type": "step",
+          "settings": {
+            "heading": "Manufacturing",
+            "text": "Partner factories worldwide"
+          }
+        },
+        "quality": {
+          "type": "step",
+          "settings": {
+            "heading": "Quality Control",
+            "text": "Rigorous inspections at every step"
+          }
+        },
+        "import": {
+          "type": "step",
+          "settings": {
+            "heading": "Import",
+            "text": "Carefully managed and compliant"
+          }
+        },
+        "fulfillment": {
+          "type": "step",
+          "settings": {
+            "heading": "U.S. Fulfillment",
+            "text": "Secure warehousing and fast delivery"
+          }
+        },
+        "business": {
+          "type": "step",
+          "settings": {
+            "heading": "Your Business",
+            "text": "Reliable products. Happy families."
+          }
+        }
+      },
+      "block_order": [
+        "manufacturing",
+        "quality",
+        "import",
+        "fulfillment",
+        "business"
+      ],
       "settings": {}
     },
     "cta": {

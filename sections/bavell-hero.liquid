@@ -15,19 +15,22 @@
       {% if section.settings.text != blank %}
         <div class="rte">{{ section.settings.text }}</div>
       {% endif %}
-      <div class="bavell-hero__actions">
-        {% if section.settings.primary_label != blank and primary_url != blank %}
-          <a class="bavell-btn bavell-btn--primary" href="{{ primary_url }}">{{ section.settings.primary_label }}</a>
-        {% endif %}
-        {% if section.settings.secondary_label != blank and secondary_url != blank %}
-          <a class="bavell-btn bavell-btn--outline" href="{{ secondary_url }}">{{ section.settings.secondary_label }}</a>
-        {% endif %}
-      </div>
     </div>
 
     <div class="bavell-hero__media">
       {% if section.settings.image != blank %}
         {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1600, 1800', sizes: '(min-width: 901px) 56vw, 100vw', alt: section.settings.image_alt, loading: 'eager' }}
+      {% else %}
+        <img src="{{ 'bavell-urn-hero.png' | asset_url }}" alt="{{ section.settings.image_alt | escape }}" loading="eager" width="1536" height="1024">
+      {% endif %}
+    </div>
+
+    <div class="bavell-hero__actions">
+      {% if section.settings.primary_label != blank and primary_url != blank %}
+        <a class="bavell-btn bavell-btn--primary" href="{{ primary_url }}">{{ section.settings.primary_label }}</a>
+      {% endif %}
+      {% if section.settings.secondary_label != blank and secondary_url != blank %}
+        <a class="bavell-btn bavell-btn--outline" href="{{ secondary_url }}">{{ section.settings.secondary_label }}</a>
       {% endif %}
     </div>
   </div>

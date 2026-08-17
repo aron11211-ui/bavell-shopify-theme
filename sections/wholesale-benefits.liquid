@@ -6,7 +6,7 @@
       {% for block in section.blocks %}
         <div class="bavell-benefit" {{ block.shopify_attributes }}>
           {% if block.settings.icon != blank %}
-            <div class="bavell-benefit__icon" aria-hidden="true">{{ block.settings.icon }}</div>
+            <div class="bavell-benefit__icon">{% render 'bavell-icon', icon: block.settings.icon %}</div>
           {% endif %}
           {% if block.settings.heading != blank %}
             <h3>{{ block.settings.heading }}</h3>
@@ -87,8 +87,8 @@
         {
           "type": "text",
           "id": "icon",
-          "label": "Icon",
-          "default": "+"
+          "label": "Icon name",
+          "default": "tag"
         },
         {
           "type": "text",
@@ -110,6 +110,7 @@
         {
           "type": "benefit",
           "settings": {
+            "icon": "tag",
             "heading": "Exclusive Pricing",
             "text": "Competitive wholesale pricing for your business."
           }
@@ -117,6 +118,7 @@
         {
           "type": "benefit",
           "settings": {
+            "icon": "cart",
             "heading": "Easy Ordering",
             "text": "Simple process. Personal support."
           }
@@ -124,6 +126,7 @@
         {
           "type": "benefit",
           "settings": {
+            "icon": "truck",
             "heading": "Dependable Fulfillment",
             "text": "Fast processing and nationwide shipping."
           }
@@ -131,6 +134,7 @@
         {
           "type": "benefit",
           "settings": {
+            "icon": "shield",
             "heading": "Professional Quality",
             "text": "Products your families can trust."
           }

@@ -12,6 +12,8 @@
           <div class="bavell-card__image">
             {% if card_image != blank %}
               {{ card_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 901px) 33vw, 100vw', alt: block.settings.image_alt, loading: 'lazy' }}
+            {% else %}
+              <img class="bavell-card__fallback-image bavell-card__fallback-image--{{ forloop.index }}" src="{{ 'bavell-urn-hero.png' | asset_url }}" alt="{{ block.settings.image_alt | escape }}" loading="lazy" width="1536" height="1024">
             {% endif %}
           </div>
           <div class="bavell-card__body">
@@ -143,19 +145,22 @@
         {
           "type": "collection",
           "settings": {
-            "title": "Classic Collection"
+            "title": "Classic Collection",
+            "text": "Timeless designs with enduring beauty."
           }
         },
         {
           "type": "collection",
           "settings": {
-            "title": "Heritage Collection"
+            "title": "Heritage Collection",
+            "text": "Traditional craftsmanship for a lasting tribute."
           }
         },
         {
           "type": "collection",
           "settings": {
-            "title": "Modern Collection"
+            "title": "Modern Collection",
+            "text": "Contemporary style. Meaningful details."
           }
         }
       ]

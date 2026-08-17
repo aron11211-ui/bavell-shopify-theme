@@ -10,7 +10,8 @@
 
   <div class="bavell-shell bavell-header__inner">
     <a class="bavell-logo" href="{{ routes.root_url }}" aria-label="{{ section.settings.logo_text | default: 'BAVELL' }}">
-      {{ section.settings.logo_text | default: 'BAVELL' }}
+      <span class="bavell-logo__mark" aria-hidden="true">B</span>
+      <span class="bavell-logo__text">{{ section.settings.logo_text | default: 'BAVELL' }}</span>
     </a>
 
     <nav class="bavell-nav" aria-label="Primary" data-bavell-nav>
