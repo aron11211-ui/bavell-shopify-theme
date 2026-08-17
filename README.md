@@ -83,6 +83,11 @@ Product pages read structured specifications from product metafields in the `cus
 
 Wholesale pricing is intentionally not displayed publicly. Product and collection templates route visitors toward wholesale inquiry CTAs until Shopify B2B customer logic is implemented.
 
+The product import preparation files are:
+
+- `data/product-import-template.csv` - empty import worksheet with the required product columns.
+- `docs/product-population-checklist.md` - checklist for required product assets, SKU data, metafield mapping, and privacy notes.
+
 ## Assets And Data Needed
 
 The theme is prepared for production content, but these Bavell inputs are still needed before launch:
